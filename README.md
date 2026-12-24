@@ -1,23 +1,27 @@
-# Storage CLI
+# Storage CLI: upload files to Azure Blob Storage from your terminal
+
+[![Storage CLI: upload files to Azure Blob Storage from your terminal](docs/og-image.png)](https://spacecorps.github.io/Storage-Cli/)
 
 [![Release](https://img.shields.io/github/v/release/SpaceCorps/Storage-Cli?color=blue&label=version)](https://github.com/SpaceCorps/Storage-Cli/releases/latest)
 [![CI](https://github.com/SpaceCorps/Storage-Cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/Storage-Cli/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-online-success)](https://spacecorps.github.io/Storage-Cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A blazing fast, native Rust command-line tool and autonomous agent interface for Azure Blob Storage. Upload files and directories with automatic zip compression and obtain time-limited, read-only SAS URLs.
+**Storage CLI** uploads files and folders to Azure Blob Storage and gives you a read-only SAS link that expires. Folders are zipped for you. It is one native Rust binary, made for people, scripts and AI agents that need to share a file with one command.
 
-Replaces the legacy .NET global tool `Storage.Console` by Niels Bosma with native speed, zero runtime dependencies, and an agent-ready interface.
+Replaces the .NET global tool `Storage.Console` by Niels Bosma.
+
+[Install](#installation) · [Quickstart](#quickstart) · [Commands](#command-reference) · [Documentation](https://spacecorps.github.io/Storage-Cli/) · [AI agent guide](https://spacecorps.github.io/Storage-Cli/llms.txt)
 
 ---
 
 ## Highlights
 
-- ⚡ **Sub-3ms Startup**: Compiled as a native static binary with zero runtime dependencies. Executes in 1–3 ms.
+- ⚡ **Single Native Binary**: Written in Rust, with no .NET, Node.js or Python runtime to install.
 - 📦 **Automated Directory Packaging**: Uploading a folder automatically packages it into a zip archive, omitting build artifacts (`.git`, `bin`, `obj`, `node_modules`).
 - ⏱️ **Time-Limited SAS URLs**: Generates read-only Shared Access Signature (SAS) URLs with custom expiry dates or hours (defaults to 30 days).
 - 🔐 **OS Keystore Integration**: Secrets never touch plaintext disk. Credentials live in native vaults (macOS Keychain, Linux Secret Service, Windows DPAPI).
-- 🤖 **Agentic Protocol**: Deterministic multi-account safety (`-a`), raw `--json` flag, structured error envelopes on stderr, and built-in `<bin> agent-readme`.
+- 🤖 **Agentic Protocol**: Deterministic multi-account safety (`-a`), raw `--json` flag, structured error envelopes on stderr, and built-in `storage agent-readme`.
 - 🔄 **Full Compatibility**: Supports existing `config.yaml` storage profiles from `Storage.Console`.
 
 ---
@@ -100,6 +104,19 @@ storage upload ivy-tendril ./report.pdf --json
 | `storage accounts test <name>` | Test credentials and SAS token generation for a profile |
 | `storage accounts remove <name>` | Remove profile and purge stored credentials |
 | `storage agent-readme [--json]` | Self-documenting manual for autonomous agents |
+
+---
+
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [Sliplane CLI](https://github.com/SpaceCorps/Sliplane-Cli) | Deploy and manage services on Sliplane cloud hosting. |
+| [Cloudflare CLI](https://github.com/SpaceCorps/Cloudflare-Cli) | DNS, zones, page rules and cache purge on the Cloudflare v4 API. |
+| [Notify CLI](https://github.com/SpaceCorps/Notify-Cli) | Send notifications to Slack webhooks, email, system alerts and message boxes. |
+| [DiskLens](https://github.com/SpaceCorps/DiskLens) | See which folders fill your disk, in a terminal or a desktop window. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
 
 ---
 
