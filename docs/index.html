@@ -102,20 +102,14 @@
       --bg-card: rgba(18, 22, 36, 0.75);
       --bg-card-hover: rgba(28, 35, 58, 0.85);
       --border: rgba(255, 255, 255, 0.1);
-      --border-accent: rgba(99, 102, 241, 0.35);
+      --border-accent: rgba(140, 191, 170, 0.35);
       --text: #f1f5f9;
-      --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --primary-glow: rgba(99, 102, 241, 0.35);
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.2);
       --success: #10b981;
       --code-bg: #0d1117;
-      --radius: 12px;
       --radius-sm: 8px;
-      --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
@@ -123,7 +117,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: var(--font-sans);
       line-height: 1.6;
       padding: 0 20px;
     }
@@ -145,7 +139,7 @@
       gap: 6px;
       padding: 6px 14px;
       border-radius: 9999px;
-      background: rgba(99, 102, 241, 0.15);
+      background: rgba(140, 191, 170, 0.15);
       border: 1px solid var(--border-accent);
       color: var(--primary-light);
       font-size: 0.85rem;
@@ -193,8 +187,8 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      color: var(--primary-foreground);
+      box-shadow: 0 4px 14px rgba(140, 191, 170, 0.35);
     }
 
     .btn-primary:hover {
@@ -344,6 +338,10 @@
 
     footer a:hover { color: #fff; }
     .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      table { display: block; max-width: 100%; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
